@@ -34,11 +34,14 @@ jobs:
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
           if [ -z "$SDKMANAGER" ]; then
             echo "sdkmanager bulunamadı"
-            find "$ANDROID_HOME" -maxdepth 4 -type f -name sdkmanager
+            find "$ANDROID_HOME" -maxdepth 5 -type f -name sdkmanager
             exit 1
           fi
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          ln -sf "$SDKMANAGER" "$ANDROID_HOME/tools/bin/sdkmanager"
+          test -x "$ANDROID_HOME/tools/bin/sdkmanager"
 
       - name: Install system dependencies
         run: |
